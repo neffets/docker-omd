@@ -8,7 +8,7 @@ SITE=${SITENAME:=sp}
 groupadd -g 1001 "${SITE}" || echo "* group $SITE already exists"
 useradd -s /bin/bash -m -d /omd/sites/${SITE} -u 1001 -g "${SITE}" "${SITE}" || echo "* User $SITE already exists"
 # Fix some permission issues (not sure why it happens)
-[ -d "/omd/sites/${SITE}" ] && chown -R ${SITE}.${SITE} "/omd/sites/${SITE}"
+[ -d "/omd/sites/${SITE}" ] && chown -R ${SITE}:${SITE} "/omd/sites/${SITE}"
 # Check if SITE is initialized ; else copy "sp"-site
 omd sites -b | egrep -e "^${SITE}$"
 if [ "$?" -eq 1 ]; then
